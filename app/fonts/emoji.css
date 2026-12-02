@@ -1,0 +1,17 @@
+/* Noto Color Emoji web subset from Google Fonts. */
+@supports font-tech(color-COLRv1) {
+  @font-face {
+    font-family: "Noto Color Emoji Web";
+    src: url("./noto-color-emoji-colrv1.woff2") format("woff2");
+    font-display: swap;
+  }
+}
+
+/* Bitmap glyphs from Noto Color Emoji 2.057, converted from CBDT to sbix for Safari. */
+@supports (font-tech(color-sbix)) and (not font-tech(color-COLRv1)) {
+  @font-face {
+    font-family: "Noto Color Emoji Web";
+    src: url("./noto-color-emoji-sbix.woff2") format("woff2");
+    font-display: swap;
+  }
+}

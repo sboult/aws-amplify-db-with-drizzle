@@ -1,0 +1,40 @@
+{
+  "name": "aws-amplify-db-with-drizzle",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "deploy:amplify": "bash scripts/deploy.sh",
+    "start": "next start --hostname 127.0.0.1",
+    "lint": "eslint",
+    "db:migration": "aws amplifygen3 local migration create",
+    "db:migrate": "aws amplifygen3 local migration apply",
+    "db:status": "aws amplifygen3 local migration list",
+    "test": "node --test tests/*.test.mjs",
+    "test:integration": "node --test tests/emojis.integration.mjs"
+  },
+  "dependencies": {
+    "@aws-amplifygen3/auth-js": "^1.0.0",
+    "@aws-amplifygen3/backend-client-js": "^1.0.0",
+    "@aws-amplifygen3/db-js": "^1.0.0",
+    "@aws-amplifygen3/postgrest-js": "^1.0.0",
+    "drizzle-orm": "^0.45.4",
+    "next": "16.4.6",
+    "pg": "^8.23.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@import "./fonts/emoji.css";
+
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #262626; font-family: Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
+main { width: min(100% - 40px, 600px); margin: 72px auto 36px; }
+h1 { margin: 0; font-size: 25px; font-weight: 400; letter-spacing: -.5px; }
+.description { margin: 10px 0 30px; color: #737373; font-size: 14px; line-height: 1.6; }
+.voting-picker, .cloud-section, .ssr-frame {
+  position: relative;
+  border: 4px dotted var(--frame-color);
+  border-radius: 12px;
+  padding: 12px;
+}
+.ssr-frame { --frame-color: #c2410c; }
+header.ssr-frame { margin-bottom: 24px; }
+.ssr-frame .description { margin-bottom: 0; }
+.voting-picker { --frame-color: #15803d; }
+.frame-label {
+  position: absolute;
+  inset-block-start: -2px;
+  inset-inline-start: 12px;
+  transform: translateY(-50%);
+  padding-inline: 6px;
+  background: #fff;
+  color: var(--frame-color);
+  font: 700 10px/1.2 Arial, Helvetica, sans-serif;
+  letter-spacing: .08em;
+  text-decoration: none;
+}
+.emoji-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+.emoji-grid > * { aspect-ratio: 1; min-height: 0; }
+.emoji-grid button { position: relative; display: grid; place-items: center; padding: 8px; border: 1px solid #e8e8e8; border-radius: 10px; background: #fff; font-size: 30px; line-height: 1; cursor: pointer; transition: background .12s, border-color .12s; }
+.emoji-grid button:hover { background: #f0f0f0; border-color: #bdbdbd; }
+.emoji-grid button:active:not(:disabled) { background: #eee; }
+.emoji-grid button:focus-visible { outline: 2px solid #555; outline-offset: 3px; }
+.emoji-grid button:disabled:not(:hover, .has-votes) { background: #fafafa; }
+.emoji-grid button.has-votes { background: #f7f3ff; border-color: #dfd3f4; }
+.emoji-grid button.has-votes:not(:disabled):hover { background: #f2eaff; border-color: #c9b5eb; }
+.emoji-grid button.has-votes:not(:disabled):active { background: #ebdffc; }
+.vote-count {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 18px;
+  border-bottom-right-radius: inherit;
+  background: #ebe2fa;
+  color: #52377d;
+  font: 600 11px/12px Arial, Helvetica, sans-serif;
+}
+.status { min-height: 20px; margin: 16px 0 0; font-size: 13px; color: #737373; }
+.voting-picker .status { text-align: right; }
+.error { margin: 8px 0 0; font-size: 13px; line-height: 1.6; }
+.voting-placeholder { --frame-color: #a3a3a3; }
+.voting-placeholder .frame-label { color: #525252; }
+.voting-placeholder-message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  padding: 12px;
+  text-align: center;
+  color: #525252;
+  font-size: 14px;
+}
+.voting-placeholder-message p { margin: 0; }
+.voting-loading { display: none; }
+@media (scripting: enabled) {
+  .voting-loading { display: grid; justify-items: center; gap: 8px; }
+  .voting-loading + .voting-placeholder-message { display: none; }
+}
+.voting-spinner {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #d4d4d4;
+  border-top-color: #15803d;
+  border-radius: 50%;
+  animation: voting-spin .8s linear infinite;
+}
+@keyframes voting-spin { to { transform: rotate(360deg); } }
+.voting-render-label { font-weight: 600; }
+.cloud-section {
+  --frame-color: #2563eb;
+  margin-top: 24px;
+}
+.cloud-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; }
+.cloud-tools a { color: #2563eb; text-decoration: underline; text-underline-offset: 3px; }
+.cloud-tools a:hover { color: #1d4ed8; }
+.cloud-tools :focus-visible { outline: 2px solid #555; outline-offset: 3px; }
+.render-info { position: relative; }
+.render-info summary { display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid #d4d4d4; border-radius: 50%; color: #525252; font-size: 13px; font-weight: 600; font-style: italic; cursor: pointer; }
+.render-info summary::-webkit-details-marker { display: none; }
+.render-tooltip { position: absolute; z-index: 1; top: calc(100% + 6px); left: 0; width: min(235px, 70vw); margin: 0; padding: 8px 10px; border-radius: 6px; background: #262626; color: #fff; line-height: 1.45; }
+.render-info:has(summary:focus-visible)::details-content { content-visibility: visible; }
+@media (hover: hover) {
+  .render-info:hover::details-content { content-visibility: visible; }
+}
+.cloud { display: block; width: 100%; aspect-ratio: 600 / 340; margin: 14px 0; overflow: visible; }
+.emoji-grid button, .cloud text { font-family: "Noto Color Emoji Web", "Apple Color Emoji", "Segoe UI Emoji", sans-serif; }
+.cloud.empty { display: grid; place-items: center; }
+.total, .empty { margin: 0; color: #737373; font-size: 13px; }
+.total { text-align: right; }
+.empty { text-align: center; }
+footer { margin-top: 24px; text-align: center; color: #888; font-size: 11px; }
+footer a { color: #2563eb; text-decoration: underline; text-underline-offset: 3px; }
+footer a:hover { color: #1d4ed8; }
+footer a:focus-visible { outline: 2px solid #555; outline-offset: 4px; }
+@media (max-width: 520px) {
+  main { margin-top: 40px; }
+  .voting-picker, .cloud-section, .ssr-frame { padding-inline: 6px; }
+  .emoji-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .emoji-grid button { padding: 4px; font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .emoji-grid button { transition: none; }
+  .voting-spinner { animation: none; }
+}
