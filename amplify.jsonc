@@ -1,5 +1,5 @@
 {
-  "name": "aws-amplify-db-with-drizzle",
+  "name": "emoji-cloud",
   "env": {
     "production": {},
     "preview": {}
