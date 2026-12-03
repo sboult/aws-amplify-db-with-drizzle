@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { CLOUD_HEIGHT, CLOUD_WIDTH, layoutCloud } from "@/lib/cloud";
-import { emojiGlyph } from "@/lib/emojis";
+import { emojiGlyph, emojiName } from "@/lib/emojis";
 import { readEmojiCloud, VOTE_CHOICES_COOKIE, VOTED_COOKIE } from "@/lib/emoji-cloud";
 import { CopyCloudImage } from "./copy-cloud-image";
 import { VotingPicker } from "./voting-picker";
@@ -54,7 +54,7 @@ export async function EmojiCloudPage({ showProof = false }: { showProof?: boolea
           <svg className="cloud" viewBox={`0 0 ${CLOUD_WIDTH} ${CLOUD_HEIGHT}`} role="img" aria-label={`Emoji cloud, ${voteTotal}. Larger emojis have more votes.`}>
             {cloud.map((row) => (
               <text key={row.emoji} x={row.x} y={row.y} fontSize={row.size} textAnchor="middle" dominantBaseline="central">
-                <title>{`${row.emoji}: ${row.count} ${row.count === 1 ? "vote" : "votes"}`}</title>
+                <title>{`${emojiName(row.emoji)}: ${row.count} ${row.count === 1 ? "vote" : "votes"}`}</title>
                 {emojiGlyph(row.emoji)}
               </text>
             ))}
