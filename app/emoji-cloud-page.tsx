@@ -45,11 +45,8 @@ export async function EmojiCloudPage({ showProof = false }: { showProof?: boolea
               This Server Component reads vote totals with Drizzle. After a vote, Next.js refreshes the cloud without reloading the page.
             </p>
           </details>
-          <div className="cloud-actions">
-            {!showProof && !brokenCloud && cloud.length > 0 && <CopyCloudImage cloud={cloud} voteTotal={voteTotal} />}
-            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- The proof needs a new document to apply its response headers. */}
-            {showProof ? <a href="/">Back to voting</a> : <a href="/ssr">View without hydration</a>}
-          </div>
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- The proof needs a new document to apply its response headers. */}
+          {showProof ? <a href="/">Back to voting</a> : <a href="/ssr">View without hydration</a>}
         </div>
         {brokenCloud || !data ? (
           <div className="cloud empty" role="alert">Cloud unavailable.</div>
@@ -65,7 +62,12 @@ export async function EmojiCloudPage({ showProof = false }: { showProof?: boolea
         ) : (
           <div className="cloud empty">No votes yet.</div>
         )}
-        {data && <p className="total">{voteTotal}</p>}
+        {data && (
+          <div className="cloud-tools">
+            {!showProof && !brokenCloud && cloud.length > 0 && <CopyCloudImage cloud={cloud} voteTotal={voteTotal} />}
+            <p className="total" style={{ marginInlineStart: "auto" }}>{voteTotal}</p>
+          </div>
+        )}
       </section>
       <footer className="ssr-frame">
         <abbr className="frame-label" title="Server-side rendering">SSR</abbr>

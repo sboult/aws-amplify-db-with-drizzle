@@ -101,7 +101,6 @@ header.ssr-frame { margin-bottom: 24px; }
   margin-top: 24px;
 }
 .cloud-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; font-size: 12px; }
-.cloud-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 12px; }
 .copy-cloud-image button {
   min-width: 86px;
   min-height: 32px;
