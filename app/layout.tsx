@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 const amplifyApp = process.env.AMPLIFY_APP_NAME;
@@ -12,6 +12,11 @@ export const metadata: Metadata = {
   title: "Emoji Cloud on AWS Amplify",
   description: "An emoji voting demo with Next.js SSR and Drizzle on AWS Amplify.",
   openGraph: { type: "website" },
+};
+
+export const viewport: Viewport = {
+  colorScheme: "dark",
+  themeColor: "#17181c",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

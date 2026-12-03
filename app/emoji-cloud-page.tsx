@@ -24,7 +24,7 @@ export async function EmojiCloudPage({ showProof = false }: { showProof?: boolea
       <header className="ssr-frame">
         <abbr className="frame-label" title="Server-side rendering">SSR</abbr>
         <h1>Emoji cloud</h1>
-        <p className="mt-2 text-sm text-neutral-700">Next.js SSR with Drizzle on AWS Amplify</p>
+        <p className="mt-2 text-sm">Next.js SSR with Drizzle on AWS Amplify</p>
         <p className="description">Vote for any emoji to make it bigger in the cloud. You can vote for the same emoji more than once.</p>
       </header>
       {showProof ? (
@@ -70,7 +70,7 @@ export async function EmojiCloudPage({ showProof = false }: { showProof?: boolea
         {" · "}
         <a href="https://github.com/sboult/aws-amplify-db-with-drizzle" target="_blank" rel="noopener noreferrer">Source code</a>
         {(commit || deployment) && (
-          <p className="mt-2 font-mono text-xs text-neutral-600">
+          <p className="mt-2 font-mono text-xs">
             {commit && <span title={commit}>Git {commit.slice(0, 7)}</span>}
             {commit && deployment && " · "}
             {deployment && <span>Deploy {deployment}</span>}
