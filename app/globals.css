@@ -12,6 +12,7 @@
   --link-hover: #c1d4ff;
   --focus: #d4e0ff;
   --csr: #69c997;
+  --emoji-font: "Noto Color Emoji Web", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
   background: var(--page);
 }
 * { box-sizing: border-box; }
@@ -99,7 +100,23 @@ header.ssr-frame { margin-bottom: 24px; }
   --frame-color: #80aaff;
   margin-top: 24px;
 }
-.cloud-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; }
+.cloud-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; font-size: 12px; }
+.cloud-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 12px; }
+.copy-cloud-image button {
+  min-width: 86px;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid #6d7280;
+  border-radius: 6px;
+  background: var(--tile);
+  color: var(--text);
+  cursor: pointer;
+}
+.copy-cloud-image button:not([aria-disabled="true"]):hover { border-color: var(--link); }
+.copy-cloud-image button[aria-disabled="true"] { color: var(--muted); cursor: default; }
+@media (scripting: none) {
+  .copy-cloud-image { display: none; }
+}
 .cloud-tools a, footer a, .admin-back-link { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 .cloud-tools a:hover, footer a:hover, .admin-back-link:hover { color: var(--link-hover); }
 main :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
@@ -112,7 +129,7 @@ main :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
   .render-info:hover::details-content { content-visibility: visible; }
 }
 .cloud { display: block; width: 100%; aspect-ratio: 600 / 340; margin: 14px 0; overflow: visible; }
-.emoji-grid button, .cloud text { font-family: "Noto Color Emoji Web", "Apple Color Emoji", "Segoe UI Emoji", sans-serif; }
+.emoji-grid button, .cloud text { font-family: var(--emoji-font); }
 .cloud.empty { display: grid; place-items: center; }
 .total, .empty { margin: 0; color: var(--muted); font-size: 13px; }
 .total { text-align: right; }

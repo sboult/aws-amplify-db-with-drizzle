@@ -1,7 +1,8 @@
 import { cookies } from "next/headers";
-import { layoutCloud } from "@/lib/cloud";
+import { CLOUD_HEIGHT, CLOUD_WIDTH, layoutCloud } from "@/lib/cloud";
 import { emojiGlyph } from "@/lib/emojis";
 import { readEmojiCloud, VOTE_CHOICES_COOKIE, VOTED_COOKIE } from "@/lib/emoji-cloud";
+import { CopyCloudImage } from "./copy-cloud-image";
 import { VotingPicker } from "./voting-picker";
 import { VotingPlaceholder } from "./voting-placeholder";
 
@@ -16,6 +17,7 @@ export async function EmojiCloudPage({ showProof = false }: { showProof?: boolea
     return null;
   });
   const total = data?.emojis.reduce((sum, row) => sum + row.count, 0) ?? 0;
+  const voteTotal = `${total.toLocaleString("en-US")} ${total === 1 ? "vote" : "votes"}`;
   const cloud = layoutCloud(data?.emojis ?? []);
   const deployment = process.env.AMPLIFY_DEPLOYMENT_ID;
 
@@ -43,13 +45,16 @@ export async function EmojiCloudPage({ showProof = false }: { showProof?: boolea
               This Server Component reads vote totals with Drizzle. After a vote, Next.js refreshes the cloud without reloading the page.
             </p>
           </details>
-          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- The proof needs a new document to apply its response headers. */}
-          {showProof ? <a href="/">Back to voting</a> : <a href="/ssr">View without hydration</a>}
+          <div className="cloud-actions">
+            {!showProof && !brokenCloud && cloud.length > 0 && <CopyCloudImage cloud={cloud} voteTotal={voteTotal} />}
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- The proof needs a new document to apply its response headers. */}
+            {showProof ? <a href="/">Back to voting</a> : <a href="/ssr">View without hydration</a>}
+          </div>
         </div>
         {brokenCloud || !data ? (
           <div className="cloud empty" role="alert">Cloud unavailable.</div>
         ) : cloud.length ? (
-          <svg className="cloud" viewBox="0 0 600 340" role="img" aria-label={`Emoji cloud, ${total} votes. Larger emojis have more votes.`}>
+          <svg className="cloud" viewBox={`0 0 ${CLOUD_WIDTH} ${CLOUD_HEIGHT}`} role="img" aria-label={`Emoji cloud, ${voteTotal}. Larger emojis have more votes.`}>
             {cloud.map((row) => (
               <text key={row.emoji} x={row.x} y={row.y} fontSize={row.size} textAnchor="middle" dominantBaseline="central">
                 <title>{`${row.emoji}: ${row.count} ${row.count === 1 ? "vote" : "votes"}`}</title>
@@ -60,7 +65,7 @@ export async function EmojiCloudPage({ showProof = false }: { showProof?: boolea
         ) : (
           <div className="cloud empty">No votes yet.</div>
         )}
-        {data && <p className="total">{total.toLocaleString("en-US")} {total === 1 ? "vote" : "votes"}</p>}
+        {data && <p className="total">{voteTotal}</p>}
       </section>
       <footer className="ssr-frame">
         <abbr className="frame-label" title="Server-side rendering">SSR</abbr>
