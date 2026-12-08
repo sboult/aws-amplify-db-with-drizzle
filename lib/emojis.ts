@@ -17,7 +17,7 @@ const EMOJI_CATALOG = [
   { emoji: "🎉", name: "Party popper" },
   { emoji: "🚀", name: "Rocket" },
   { emoji: "🌈", name: "Rainbow" },
-  { emoji: "💩", name: "Pile of poo" },
+  { emoji: "🌻", name: "Sunflower" },
   { emoji: "🍀", name: "Four-leaf clover" },
   { emoji: "☕", name: "Hot beverage" },
   { emoji: "🍕", name: "Pizza" },
