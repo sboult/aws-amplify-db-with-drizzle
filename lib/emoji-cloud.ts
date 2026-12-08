@@ -29,7 +29,11 @@ export async function readEmojiCloud(marker: string | undefined, choiceMarker?: 
     .orderBy(desc(emojiCounts.count), emojiCounts.emoji);
   const [state] = rows;
   if (!state) throw new Error("Missing cloud state.");
-  const emojis = rows.flatMap(({ emoji }) => emoji ? [emoji] : []);
+  // Vote rows can outlive their catalog entries.
+  const emojis = rows.flatMap(({ emoji: row }) => {
+    if (!row || !isEmoji(row.emoji)) return [];
+    return [{ emoji: row.emoji, count: row.count }];
+  });
   const used = votesUsed(marker, state.generation);
   return {
     emojis,

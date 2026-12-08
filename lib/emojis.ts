@@ -25,12 +25,14 @@ const EMOJI_CATALOG = [
   { emoji: "🐶", name: "Dog face" },
 ] as const;
 
+type Emoji = (typeof EMOJI_CATALOG)[number]["emoji"];
+
 export const EMOJIS = EMOJI_CATALOG.map(({ emoji }) => emoji);
 
-const emojiByGlyph = Object.fromEntries(EMOJI_CATALOG.map((entry) => [entry.emoji, entry]));
+const emojiNames = new Map<string, string>(EMOJI_CATALOG.map(({ emoji, name }) => [emoji, name]));
 
-export function emojiName(emoji: string) {
-  return emojiByGlyph[emoji].name;
+export function emojiName(emoji: Emoji) {
+  return emojiNames.get(emoji) ?? emoji;
 }
 
 // Use the bundled glyph when the platform prefers its own emoji presentation.
@@ -38,8 +40,8 @@ export function emojiGlyph(emoji: string) {
   return emoji.replaceAll("\uFE0F", "");
 }
 
-export type EmojiCount = { emoji: string; count: number };
+export type EmojiCount = { emoji: Emoji; count: number };
 
-export function isEmoji(value: unknown): value is (typeof EMOJIS)[number] {
-  return typeof value === "string" && (EMOJIS as readonly string[]).includes(value);
+export function isEmoji(value: unknown): value is Emoji {
+  return typeof value === "string" && emojiNames.has(value);
 }
